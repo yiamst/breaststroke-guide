@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MasterStroke — Olympic Breaststroke Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep:   #03162B;
+    --ocean:  #0A3D6B;
+    --wave:   #1A7FBF;
+    --foam:   #5EC4F0;
+    --white:  #F0F8FF;
+    --gold:   #E8C84A;
+    --silver: #C0D8E8;
+    --text:   #B8D4E8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(3,22,43,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(94,196,240,0.12);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    color: var(--foam);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--silver); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--foam); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 8rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  /* animated water background */
+  .water-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(180deg, #03162B 0%, #0A2A50 40%, #0A3D6B 100%);
+    overflow: hidden;
+  }
+  .wave-svg {
+    position: absolute; bottom: 0; left: 0; width: 200%; height: 220px;
+    animation: waveDrift 8s linear infinite;
+    opacity: 0.35;
+  }
+  .wave-svg2 {
+    position: absolute; bottom: 30px; left: 0; width: 200%; height: 180px;
+    animation: waveDrift 12s linear infinite reverse;
+    opacity: 0.2;
+  }
+  @keyframes waveDrift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* lane lines */
+  .lane-lines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 59px,
+      rgba(94,196,240,0.05) 59px, rgba(94,196,240,0.05) 60px
+    );
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 820px; }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .hero h1 .accent { color: var(--foam); }
+  .hero-subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    color: var(--silver);
+    margin-bottom: 2.5rem;
+    max-width: 560px;
+    margin-left: auto; margin-right: auto;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-primary {
+    background: var(--wave); color: var(--white);
+    padding: 0.85rem 2.2rem; border-radius: 2px;
+    text-decoration: none; font-weight: 600; font-size: 0.88rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--foam); color: var(--deep); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--foam);
+    padding: 0.85rem 2.2rem; border-radius: 2px;
+    text-decoration: none; font-weight: 600; font-size: 0.88rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1.5px solid rgba(94,196,240,0.5);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--foam); background: rgba(94,196,240,0.1); }
+
+  .hero-stats {
+    position: relative; z-index: 1;
+    display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap; justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); margin-top: 0.3rem; }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--foam);
+    margin-bottom: 0.7rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    color: var(--text);
+    max-width: 560px;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  /* ── OVERVIEW STRIP ── */
+  .overview {
+    background: linear-gradient(135deg, #071E38 0%, #0D3660 100%);
+    border-top: 1px solid rgba(94,196,240,0.12);
+    border-bottom: 1px solid rgba(94,196,240,0.12);
+  }
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;
+    padding: 3rem 0;
+  }
+  .overview-card {
+    padding: 1.5rem;
+    border-left: 3px solid var(--wave);
+    transition: border-color 0.2s;
+  }
+  .overview-card:hover { border-color: var(--gold); }
+  .overview-card h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.08em;
+    color: var(--foam); margin-bottom: 0.5rem;
+  }
+  .overview-card p { font-size: 0.85rem; color: var(--text); }
+
+  /* ── TECHNIQUE STEPS ── */
+  .technique { background: var(--deep); }
+  .steps-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  @media (max-width: 720px) { .steps-grid { grid-template-columns: 1fr; } }
+
+  .step-card {
+    background: linear-gradient(145deg, #071E38, #0A2A50);
+    border: 1px solid rgba(94,196,240,0.1);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .step-card:hover { border-color: rgba(94,196,240,0.4); transform: translateY(-3px); }
+  .step-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--wave), var(--foam));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .step-card:hover::before { opacity: 1; }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; line-height: 1;
+    color: rgba(94,196,240,0.08);
+    position: absolute; top: 0.8rem; right: 1rem;
+    pointer-events: none;
+  }
+  .step-phase {
+    display: inline-block;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold); background: rgba(232,200,74,0.1);
+    padding: 0.2rem 0.6rem; border-radius: 2px;
+    margin-bottom: 0.8rem;
+  }
+  .step-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.55rem; letter-spacing: 0.06em; color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .step-body { font-size: 0.88rem; color: var(--text); line-height: 1.7; margin-bottom: 1rem; }
+  .step-tips { list-style: none; }
+  .step-tips li {
+    font-size: 0.82rem; color: var(--silver);
+    padding: 0.35rem 0; border-bottom: 1px solid rgba(94,196,240,0.07);
+    display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+  .step-tips li::before { content: '→'; color: var(--foam); flex-shrink: 0; }
+
+  /* ── BODY POSITION ── */
+  .body-pos {
+    background: linear-gradient(180deg, #071E38 0%, #060F1E 100%);
+  }
+  .pos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .pos-card {
+    background: rgba(26,127,191,0.07);
+    border: 1px solid rgba(26,127,191,0.2);
+    border-radius: 4px; padding: 1.8rem;
+    transition: background 0.25s;
+  }
+  .pos-card:hover { background: rgba(26,127,191,0.14); }
+  .pos-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .pos-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--foam); margin-bottom: 0.6rem; }
+  .pos-card p { font-size: 0.85rem; color: var(--text); line-height: 1.65; }
+
+  /* ── TIMING & RHYTHM ── */
+  .timing { background: var(--deep); }
+  .timing-visual {
+    margin: 3rem 0;
+    background: linear-gradient(145deg, #071E38, #0A2A50);
+    border: 1px solid rgba(94,196,240,0.15);
+    border-radius: 4px;
+    padding: 2.5rem;
+    overflow-x: auto;
+  }
+  .phase-bar {
+    display: flex; gap: 0; margin-bottom: 1.5rem;
+    border-radius: 3px; overflow: hidden;
+  }
+  .phase-seg {
+    height: 48px; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--deep);
+    transition: filter 0.2s;
+  }
+  .phase-seg:hover { filter: brightness(1.15); cursor: default; }
+  .ph-glide  { background: var(--foam); flex: 2; }
+  .ph-pull   { background: #E8A84A; flex: 1.5; }
+  .ph-breath { background: var(--gold); flex: 1; }
+  .ph-kick   { background: #8BE8C0; flex: 1.5; }
+  .ph-recover{ background: var(--silver); flex: 1; color: var(--ocean); }
+
+  .phase-labels {
+    display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem;
+  }
+  .phase-dot {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.78rem; color: var(--text);
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  .timing-tips {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .timing-tip {
+    background: rgba(94,196,240,0.05);
+    border-left: 3px solid var(--foam);
+    padding: 1.2rem;
+  }
+  .timing-tip h4 { font-size: 0.82rem; font-weight: 700; color: var(--foam); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .timing-tip p { font-size: 0.82rem; color: var(--text); }
+
+  /* ── OLYMPIC DRILLS ── */
+  .drills { background: linear-gradient(180deg, #060F1E 0%, #03162B 100%); }
+  .drills-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1rem; }
+  .drill-item {
+    background: linear-gradient(90deg, #071E38, #0A2A50);
+    border: 1px solid rgba(94,196,240,0.1);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+    display: grid; grid-template-columns: auto 1fr auto;
+    align-items: center; gap: 1.5rem;
+    cursor: pointer; transition: border-color 0.2s;
+  }
+  .drill-item:hover { border-color: rgba(94,196,240,0.35); }
+  .drill-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+    color: rgba(94,196,240,0.25); line-height: 1;
+    min-width: 2rem; text-align: center;
+  }
+  .drill-body h3 { font-weight: 600; color: var(--white); font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .drill-body p { font-size: 0.82rem; color: var(--text); }
+  .drill-badge {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem; border-radius: 2px; white-space: nowrap;
+  }
+  .badge-beginner { background: rgba(142,232,192,0.12); color: #8BE8C0; border: 1px solid rgba(142,232,192,0.25); }
+  .badge-intermediate { background: rgba(94,196,240,0.12); color: var(--foam); border: 1px solid rgba(94,196,240,0.25); }
+  .badge-advanced { background: rgba(232,200,74,0.12); color: var(--gold); border: 1px solid rgba(232,200,74,0.25); }
+  .badge-elite { background: rgba(232,100,74,0.12); color: #E86450; border: 1px solid rgba(232,100,74,0.25); }
+
+  /* ── COMMON ERRORS ── */
+  .errors { background: var(--deep); }
+  .errors-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .error-card {
+    background: linear-gradient(145deg, #1A0A08, #240F0C);
+    border: 1px solid rgba(232,100,74,0.2);
+    border-radius: 4px; padding: 1.8rem;
+    position: relative;
+  }
+  .error-card h3 { color: #E86450; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.7rem; }
+  .error-card .problem { font-size: 0.83rem; color: #C8A8A0; margin-bottom: 1rem; }
+  .error-card .fix {
+    font-size: 0.83rem; color: #8BE8C0;
+    padding-top: 0.8rem; border-top: 1px solid rgba(232,100,74,0.15);
+  }
+  .fix-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #8BE8C0; margin-bottom: 0.3rem; }
+
+  /* ── TRAINING PLAN ── */
+  .training { background: linear-gradient(180deg, #060F1E 0%, #071E38 100%); }
+  .plan-weeks {
+    margin-top: 3rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;
+  }
+  .week-card {
+    background: rgba(10,61,107,0.3); border: 1px solid rgba(94,196,240,0.15);
+    border-radius: 4px; overflow: hidden;
+  }
+  .week-header {
+    background: linear-gradient(135deg, var(--ocean), var(--wave));
+    padding: 1rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .week-header h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.08em; color: var(--white); }
+  .week-header .focus { font-size: 0.72rem; color: rgba(255,255,255,0.75); text-transform: uppercase; letter-spacing: 0.1em; }
+  .week-body { padding: 1.5rem; }
+  .week-day { font-size: 0.82rem; color: var(--text); padding: 0.4rem 0; border-bottom: 1px solid rgba(94,196,240,0.07); }
+  .week-day:last-child { border-bottom: none; }
+  .day-label { color: var(--foam); font-weight: 600; }
+
+  /* ── OLYMPIC RECORDS ── */
+  .records { background: var(--deep); }
+  .records-table {
+    width: 100%; border-collapse: collapse; margin-top: 2.5rem; font-size: 0.85rem;
+  }
+  .records-table th {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--foam); border-bottom: 2px solid rgba(94,196,240,0.2);
+    padding: 0.8rem 1rem; text-align: left;
+  }
+  .records-table td {
+    padding: 0.85rem 1rem; border-bottom: 1px solid rgba(94,196,240,0.07);
+    color: var(--text);
+  }
+  .records-table tr:hover td { background: rgba(94,196,240,0.05); }
+  .records-table .gold-text { color: var(--gold); font-weight: 600; }
+  .records-table .record { color: var(--foam); font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #020D1A;
+    border-top: 1px solid rgba(94,196,240,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 0.1em; color: var(--foam);
+    margin-bottom: 0.5rem;
+  }
+  .footer-logo span { color: var(--gold); }
+  footer p { font-size: 0.8rem; color: rgba(184,212,232,0.4); margin-top: 1.5rem; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    .drill-item { grid-template-columns: auto 1fr; }
+    .drill-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Master<span>Stroke</span></div>
+  <ul class="nav-links">
+    <li><a href="#technique">Technique</a></li>
+    <li><a href="#timing">Timing</a></li>
+    <li><a href="#drills">Drills</a></li>
+    <li><a href="#errors">Errors</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#records">Records</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="water-bg">
+    <div class="lane-lines"></div>
+    <svg class="wave-svg" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 C240,160 480,0 720,80 C960,160 1200,0 1440,80 L1440,220 L0,220 Z" fill="#1A7FBF"/>
+      <path d="M0,120 C240,40 480,200 720,120 C960,40 1200,200 1440,120 L1440,220 L0,220 Z" fill="#0A3D6B" opacity="0.7"/>
+    </svg>
+    <svg class="wave-svg2" viewBox="0 0 1440 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1350,30 1440,60 L1440,180 L0,180 Z" fill="#5EC4F0"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Olympic Swimming Series</p>
+    <h1>BREAST<br><span class="accent">STROKE</span></h1>
+    <p class="hero-subtitle">The most technically demanding Olympic swim stroke — master it phase by phase, drill by drill.</p>
+    <div class="hero-cta">
+      <a href="#technique" class="btn-primary">Start Learning</a>
+      <a href="#drills" class="btn-ghost">Olympic Drills</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Olympic Events</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">57.1s</div>
+      <div class="stat-label">World Record 100m</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Core Phases</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1904</div>
+      <div class="stat-label">Olympic Debut</div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="container">
+    <div class="overview-grid">
+      <div class="overview-card reveal">
+        <h3>What Is Breaststroke?</h3>
+        <p>The oldest competitive stroke, characterized by simultaneous arm pulls and frog-kick leg movements. Swimmers must remain face-down and both hands must touch the wall simultaneously at turns and finish.</p>
+      </div>
+      <div class="overview-card reveal">
+        <h3>Why It's Hardest</h3>
+        <p>Breaststroke demands perfect coordination between arms, legs, breathing, and body undulation. Any timing break costs measurable time — milliseconds matter at the Olympic level.</p>
+      </div>
+      <div class="overview-card reveal">
+        <h3>Olympic Events</h3>
+        <p>Competed in 50m, 100m, 200m, and as part of the 4×100m medley relay. The 200m requires exceptional aerobic capacity and stroke economy over 16+ stroke cycles.</p>
+      </div>
+      <div class="overview-card reveal">
+        <h3>Key Rule</h3>
+        <p>FINA rules require both hands to touch simultaneously at turns and finish, arms must be symmetric, and the kick must be a simultaneous outward-and-back frog motion — no flutter or dolphin kick except at start/turn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNIQUE STEPS -->
+<section class="technique" id="technique">
+  <div class="container">
+    <p class="section-label reveal">Step-by-Step Technique</p>
+    <h2 class="section-title reveal">THE 6 PHASES<br>OF BREASTSTROKE</h2>
+    <p class="section-desc reveal">Each phase flows directly into the next. Train them in isolation first, then merge into a fluid, connected stroke.</p>
+
+    <div class="steps-grid">
+
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <span class="step-phase">Phase 1</span>
+        <h3>Streamline & Glide</h3>
+        <p class="step-body">Begin fully extended: arms overhead, palms touching, biceps squeezing your ears. Body is arrow-straight, face down. This is your lowest-drag position — hold it briefly to let momentum carry you.</p>
+        <ul class="step-tips">
+          <li>Arms fully extended, hands overlapped or touching</li>
+          <li>Core tight, hips near the surface</li>
+          <li>Toes pointed, legs together</li>
+          <li>Hold glide for 0.5–1 second at elite level</li>
+        </ul>
+      </div>
+
+      <div class="step-card reveal">
+        <div class="step-num">02</div>
+        <span class="step-phase">Phase 2</span>
+        <h3>Outsweep (Catch)</h3>
+        <p class="step-body">Rotate palms outward and sweep hands apart to shoulder width. Fingers point slightly down. This sets your "catch" — the moment you anchor water for propulsion. Keep elbows high.</p>
+        <ul class="step-tips">
+          <li>Sweep to just wider than shoulder-width</li>
+          <li>High elbow position throughout</li>
+          <li>Fingertips angled 30–45° downward</li>
+          <li>Maintain a slight body downslope</li>
+        </ul>
+      </div>
+
+      <div class="step-card reveal">
+        <div class="step-num">03</div>
+        <span class="step-phase">Phase 3</span>
+        <h3>Insweep & Pull</h3>
+        <p class="step-body">Pull hands inward and backward in an hourglass shape, accelerating as you go. This is the primary propulsive phase. Hips drop slightly, chin rises toward the water's surface in preparation for the breath.</p>
+        <ul class="step-tips">
+          <li>Accelerate hands throughout the pull</li>
+          <li>Keep elbows from dropping behind shoulders</li>
+          <li>Hands finish under the chin, not below the chest</li>
+          <li>Feel the water press against your palms and forearms</li>
+        </ul>
+      </div>
+
+      <div class="step-card reveal">
+        <div class="step-num">04</div>
+        <span class="step-phase">Phase 4</span>
+        <h3>Breath & Recovery</h3>
+        <p class="step-body">As hands meet under chin, lift your head just enough for a quick inhale. Chin stays close to the water. Simultaneously, drive elbows forward and shoot hands out into streamline. Don't lift the head high.</p>
+        <ul class="step-tips">
+          <li>Breathe on EVERY stroke cycle (100m) or alternate (200m)</li>
+          <li>Chin barely clears the water — minimal head lift</li>
+          <li>Arms recover forward over or through the water surface</li>
+          <li>Exhale completely underwater during glide</li>
+        </ul>
+      </div>
+
+      <div class="step-card reveal">
+        <div class="step-num">05</div>
+        <span class="step-phase">Phase 5</span>
+        <h3>Leg Recovery (Draw)</h3>
+        <p class="step-body">As arms extend forward, draw your heels toward your seat — knees stay hip-width apart or slightly narrower. Ankles flex outward (dorsiflexion). This positions the feet for the kick. Don't let knees drop too deep.</p>
+        <ul class="step-tips">
+          <li>Heels draw up to the seat, NOT knees to chest</li>
+          <li>Knees stay mostly below the surface</li>
+          <li>Feet rotate outward ("pigeon-toed" is wrong)</li>
+          <li>The draw happens AFTER arm recovery begins</li>
+        </ul>
+      </div>
+
+      <div class="step-card reveal">
+        <div class="step-num">06</div>
+        <span class="step-phase">Phase 6</span>
+        <h3>Frog Kick (Propulsion)</h3>
+        <p class="step-body">Press feet outward and backward in a simultaneous circular arc, then snap legs together. The soles of your feet push water backward. Finish with legs fully extended and together, entering the glide phase. This is the stroke's power engine.</p>
+        <ul class="step-tips">
+          <li>Drive heels outward BEFORE pressing backward</li>
+          <li>Keep ankles flexed (toes up) during the kick</li>
+          <li>Accelerate through the kick — don't slow down</li>
+          <li>Snap legs together tightly at finish</li>
+          <li>Kick happens as arms are nearly or fully extended</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BODY POSITION -->
+<section class="body-pos" id="position">
+  <div class="container">
+    <p class="section-label reveal">Body Mechanics</p>
+    <h2 class="section-title reveal">BODY POSITION<br>FUNDAMENTALS</h2>
+
+    <div class="pos-grid">
+      <div class="pos-card reveal">
+        <div class="pos-icon">🏊</div>
+        <h3>Head Position</h3>
+        <p>Keep the head neutral (face down) during glide. Lift only enough to breathe — the eye line should barely clear the water surface. Excessive head lift raises drag by 15–30%.</p>
+      </div>
+      <div class="pos-card reveal">
+        <div class="pos-icon">💪</div>
+        <h3>Shoulder Alignment</h3>
+        <p>Shoulders stay parallel to the water surface. During the pull phase they may dip slightly, but avoid rotating the body sideways — breaststroke is strictly a symmetric, frontal-plane stroke.</p>
+      </div>
+      <div class="pos-card reveal">
+        <div class="pos-icon">🔄</div>
+        <h3>Hip Undulation</h3>
+        <p>Unlike butterfly, breaststroke has minimal hip undulation. The hips ride at the surface during glide, drop slightly during the pull, then rise again on the kick. Keep this motion subtle and controlled.</p>
+      </div>
+      <div class="pos-card reveal">
+        <div class="pos-icon">🦵</div>
+        <h3>Knee Depth</h3>
+        <p>The common beginner error is dropping knees too deep. Olympic swimmers keep knee depth minimal — thighs nearly horizontal — reducing the drag "braking" effect during leg recovery.</p>
+      </div>
+      <div class="pos-card reveal">
+        <div class="pos-icon">🎯</div>
+        <h3>Core Engagement</h3>
+        <p>A tight core transfers power from the kick through the entire body. Weak core leads to snaking or swaying, both of which bleed speed. Train core stability as seriously as stroke technique.</p>
+      </div>
+      <div class="pos-card reveal">
+        <div class="pos-icon">⚡</div>
+        <h3>Line of Propulsion</h3>
+        <p>All propulsive forces should act along the horizontal axis. Kicks angled too far down push the swimmer up rather than forward. Imagine pushing water directly behind you, not toward the pool floor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMING -->
+<section class="timing" id="timing">
+  <div class="container">
+    <p class="section-label reveal">Coordination</p>
+    <h2 class="section-title reveal">TIMING &<br>RHYTHM</h2>
+    <p class="section-desc reveal">Olympic breaststroke timing follows a strict sequence. Arms and legs must never move simultaneously — they alternate to maintain continuous propulsion.</p>
+
+    <div class="timing-visual reveal">
+      <p style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text);margin-bottom:1rem;">One Full Stroke Cycle →</p>
+      <div class="phase-bar">
+        <div class="phase-seg ph-glide">GLIDE</div>
+        <div class="phase-seg ph-pull">PULL</div>
+        <div class="phase-seg ph-breath">BREATH</div>
+        <div class="phase-seg ph-kick">KICK</div>
+        <div class="phase-seg ph-recover">RECOVER</div>
+      </div>
+      <div class="phase-labels">
+        <div class="phase-dot"><div class="dot" style="background:var(--foam)"></div> Glide (momentum phase)</div>
+        <div class="phase-dot"><div class="dot" style="background:#E8A84A"></div> Pull (arm propulsion)</div>
+        <div class="phase-dot"><div class="dot" style="background:var(--gold)"></div> Breath (head lift)</div>
+        <div class="phase-dot"><div class="dot" style="background:#8BE8C0"></div> Kick (leg propulsion)</div>
+        <div class="phase-dot"><div class="dot" style="background:var(--silver)"></div> Recover (arms extend)</div>
+      </div>
+    </div>
+
+    <div class="timing-tips">
+      <div class="timing-tip reveal">
+        <h4>The Golden Rule</h4>
+        <p>Arms pull → Legs are still. Legs kick → Arms are extended. Never both at the same time.</p>
+      </div>
+      <div class="timing-tip reveal">
+        <h4>Breath Window</h4>
+        <p>Inhale during the insweep when chin rises. Exhale slowly during the entire glide phase underwater.</p>
+      </div>
+      <div class="timing-tip reveal">
+        <h4>Kick Timing</h4>
+        <p>The kick fires as arms reach 80–90% extension forward. Not before. Premature kick kills the glide.</p>
+      </div>
+      <div class="timing-tip reveal">
+        <h4>Glide Duration</h4>
+        <p>Shorter glide = faster tempo = faster 100m. Longer glide = better efficiency = faster 200m. Train both.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRILLS -->
+<section class="drills" id="drills">
+  <div class="container">
+    <p class="section-label reveal">Olympic Training</p>
+    <h2 class="section-title reveal">ISOLATION<br>DRILLS</h2>
+    <p class="section-desc reveal">Elite swimmers use these drills to lock in each phase independently before integrating into a full stroke.</p>
+
+    <div class="drills-list">
+      <div class="drill-item reveal">
+        <div class="drill-num">01</div>
+        <div class="drill-body">
+          <h3>Pull-Buoy Arm Drill</h3>
+          <p>Use a pull buoy between legs to isolate the arm pull. Focus entirely on the outsweep, catch, and insweep. Feel water pressure on both palms equally. 4×25m with 20s rest.</p>
+        </div>
+        <span class="drill-badge badge-beginner">Beginner</span>
+      </div>
+      <div class="drill-item reveal">
+        <div class="drill-num">02</div>
+        <div class="drill-body">
+          <h3>Arms-Back Kick Drill</h3>
+          <p>Extend arms behind the hips while performing the frog kick. Removes arm motion entirely so you can feel the kick mechanics and foot position without distraction. 4×25m.</p>
+        </div>
+        <span class="drill-badge badge-beginner">Beginner</span>
+      </div>
+      <div class="drill-item reveal">
+        <div class="drill-num">03</div>
+        <div class="drill-body">
+          <h3>2-Kick, 1-Pull Drill</h3>
+          <p>Perform two complete kicks for every one arm pull. Forces you to feel the glide phase and trains the legs to be the power source. Builds exceptional kick strength and timing. 6×50m.</p>
+        </div>
+        <span class="drill-badge badge-intermediate">Intermediate</span>
+      </div>
+      <div class="drill-item reveal">
+        <div class="drill-num">04</div>
+        <div class="drill-body">
+          <h3>Fingertip Drag Drill</h3>
+          <p>During recovery, drag fingertips along the water surface as hands sweep forward. Keeps elbow high and forces a forward-directed recovery. Eliminates wide arm recovery errors. 4×50m.</p>
+        </div>
+        <span class="drill-badge badge-intermediate">Intermediate</span>
+      </div>
+      <div class="drill-item reveal">
+        <div class="drill-num">05</div>
+        <div class="drill-body">
+          <h3>Fist Breaststroke</h3>
+          <p>Swim with closed fists to enhance forearm feel and catch awareness. When you open your hands after, the propulsive sensation is amplified. Trains tactile feedback in the pull. 6×25m.</p>
+        </div>
+        <span class="drill-badge badge-intermediate">Intermediate</span>
+      </div>
+      <div class="drill-item reveal">
+        <div class="drill-num">06</div>
+        <div class="drill-body">
+          <h3>Tempo Pyramid Sets</h3>
+          <p>Swim 50m at slow tempo (1.5s glide) → 50m at medium → 50m at race pace → back down. Trains the ability to shift stroke rate on command, critical for negative splits in 200m races.</p>
+        </div>
+        <span class="drill-badge badge-advanced">Advanced</span>
+      </div>
+      <div class="drill-item reveal">
+        <div class="drill-num">07</div>
+        <div class="drill-body">
+          <h3>Underwater Pullout Focus</h3>
+          <p>After each turn, focus on the legal single pullout: one arm pull, one optional dolphin kick, one breaststroke kick before surfacing. This phase can gain or lose 0.5–1.0 seconds per turn. 10×turn practice.</p>
+        </div>
+        <span class="drill-badge badge-elite">Elite</span>
+      </div>
+      <div class="drill-item reveal">
+        <div class="drill-num">08</div>
+        <div class="drill-body">
+          <h3>Race-Pace Negative Splits</h3>
+          <p>Swim 4×100m: first 50m at 90% effort, second 50m at 100%+ effort. Training the ability to finish faster than you start is the hallmark of Olympic-level race management. 4 min rest between reps.</p>
+        </div>
+        <span class="drill-badge badge-elite">Elite</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMON ERRORS -->
+<section class="errors" id="errors">
+  <div class="container">
+    <p class="section-label reveal">Fix Your Form</p>
+    <h2 class="section-title reveal">COMMON<br>MISTAKES</h2>
+    <p class="section-desc reveal">Identify these errors early — they cost significant time and can become deeply ingrained habits.</p>
+
+    <div class="errors-grid">
+      <div class="error-card reveal">
+        <h3>❌ Head Too High</h3>
+        <p class="problem">Lifting the chin too far out of the water on every breath creates enormous frontal drag and causes hips to sink, breaking the body line.</p>
+        <div class="fix-label">✅ Fix</div>
+        <p class="fix">Train with a water bottle on your head during drills. Breathe with eyes just above the waterline. The less head movement, the faster you go.</p>
+      </div>
+      <div class="error-card reveal">
+        <h3>❌ Wide Knee Drop</h3>
+        <p class="problem">Pulling knees too wide and deep creates a massive drag surface — effectively a braking parachute in front of the swimmer's body.</p>
+        <div class="fix-label">✅ Fix</div>
+        <p class="fix">Keep knees hip-width or closer during draw. Thighs should stay nearly horizontal. Practice the arms-back kick drill to feel correct knee position.</p>
+      </div>
+      <div class="error-card reveal">
+        <h3>❌ Pulling Too Wide</h3>
+        <p class="problem">Sweeping hands beyond shoulder-width during outsweep causes loss of leverage and a weak, inefficient catch that cannot generate power.</p>
+        <div class="fix-label">✅ Fix</div>
+        <p class="fix">Mark shoulder width on the pool lane rope and train to feel that boundary. Video analysis from above is most useful for diagnosing this error.</p>
+      </div>
+      <div class="error-card reveal">
+        <h3>❌ Simultaneous Arms & Kick</h3>
+        <p class="problem">Moving arms and legs at the same time creates conflicting drag forces and produces almost no net propulsion — the cardinal breaststroke sin.</p>
+        <div class="fix-label">✅ Fix</div>
+        <p class="fix">Slow down drastically and count: "pull… 2… 3… kick… 2… 3." Rebuild the timing from scratch using the 2-kick-1-pull drill.</p>
+      </div>
+      <div class="error-card reveal">
+        <h3>❌ Scissors Kick</h3>
+        <p class="problem">One leg kicks differently from the other — an asymmetric scissors motion. This causes the swimmer to veer off course and wastes energy on correction.</p>
+        <div class="fix-label">✅ Fix</div>
+        <p class="fix">Film yourself from behind. Ankle bands (loosely) help train symmetry awareness. Usually caused by hip flexibility imbalance — address with dry-land stretching.</p>
+      </div>
+      <div class="error-card reveal">
+        <h3>❌ No Glide</h3>
+        <p class="problem">Churning arms and legs without any glide is exhausting and slow — you constantly fight your own drag rather than riding the momentum you've created.</p>
+        <div class="fix-label">✅ Fix</div>
+        <p class="fix">Practice counting "1-Mississippi" in full streamline before each pull. Efficiency > speed in training. The glide is where your stroke earns its keep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING PLAN -->
+<section class="training" id="training">
+  <div class="container">
+    <p class="section-label reveal">Progressive Program</p>
+    <h2 class="section-title reveal">4-WEEK<br>TRAINING PLAN</h2>
+    <p class="section-desc reveal">A structured progressive program building from drill foundations to race-pace sets. Designed for intermediate swimmers with 3–4 sessions per week.</p>
+
+    <div class="plan-weeks">
+      <div class="week-card reveal">
+        <div class="week-header">
+          <h3>Week 1</h3>
+          <span class="focus">Foundation</span>
+        </div>
+        <div class="week-body">
+          <div class="week-day"><span class="day-label">Mon</span> — 1200m: Kick drills × 400m, pull drills × 400m, full stroke × 400m</div>
+          <div class="week-day"><span class="day-label">Wed</span> — 1400m: Fist drill × 4×25m, fingertip drag × 4×25m, 8×50m full stroke</div>
+          <div class="week-day"><span class="day-label">Fri</span> — 1000m: Easy technique focus, video review day, 10 min dry-land stretch</div>
+          <div class="week-day"><span class="day-label">Goal</span> — Establish body position and basic timing</div>
+        </div>
+      </div>
+      <div class="week-card reveal">
+        <div class="week-header">
+          <h3>Week 2</h3>
+          <span class="focus">Kick Power</span>
+        </div>
+        <div class="week-body">
+          <div class="week-day"><span class="day-label">Mon</span> — 1600m: 8×25m kick (arms back), 4×100m full stroke with 40s rest</div>
+          <div class="week-day"><span class="day-label">Wed</span> — 1800m: 2-kick-1-pull drill × 200m, 8×75m descending pace</div>
+          <div class="week-day"><span class="day-label">Sat</span> — 1400m: Turns focus (10 underwater pullouts), 4×100m at threshold</div>
+          <div class="week-day"><span class="day-label">Goal</span> — Build kick power and turn technique</div>
+        </div>
+      </div>
+      <div class="week-card reveal">
+        <div class="week-header">
+          <h3>Week 3</h3>
+          <span class="focus">Race Pace</span>
+        </div>
+        <div class="week-body">
+          <div class="week-day"><span class="day-label">Mon</span> — 2000m: Warm up 400m, 10×100m (odd: drill, even: race pace), cool 200m</div>
+          <div class="week-day"><span class="day-label">Wed</span> — 2200m: Tempo pyramid 4×50m, 4×100m negative split, 200m cool</div>
+          <div class="week-day"><span class="day-label">Fri</span> — 1800m: 6×150m at race pace + 10%, race simulation 1×200m timed</div>
+          <div class="week-day"><span class="day-label">Goal</span> — Develop race-pace endurance</div>
+        </div>
+      </div>
+      <div class="week-card reveal">
+        <div class="week-header">
+          <h3>Week 4</h3>
+          <span class="focus">Race Sharpening</span>
+        </div>
+        <div class="week-body">
+          <div class="week-day"><span class="day-label">Mon</span> — 1600m: Activation set, 4×50m at max effort, timed 100m race simulation</div>
+          <div class="week-day"><span class="day-label">Wed</span> — 1200m: Easy aerobic maintenance, technique refinement, no hard efforts</div>
+          <div class="week-day"><span class="day-label">Fri</span> — 800m: Pre-race activation, race-day routine practice</div>
+          <div class="week-day"><span class="day-label">Goal</span> — Peak for time trial or competition</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OLYMPIC RECORDS -->
+<section class="records" id="records">
+  <div class="container">
+    <p class="section-label reveal">Benchmark Data</p>
+    <h2 class="section-title reveal">OLYMPIC &<br>WORLD RECORDS</h2>
+    <p class="section-desc reveal">Reference times used by elite coaches to benchmark athlete progress and set realistic performance targets.</p>
+
+    <table class="records-table reveal">
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Category</th>
+          <th>Time</th>
+          <th>Athlete</th>
+          <th>Year</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>100m Breaststroke</td>
+          <td><span class="gold-text">Men WR</span></td>
+          <td class="record">57.10s</td>
+          <td>Qin Haiyang</td>
+          <td>2023</td>
+        </tr>
+        <tr>
+          <td>100m Breaststroke</td>
+          <td><span class="gold-text">Women WR</span></td>
+          <td class="record">1:04.13</td>
+          <td>Lilly King</td>
+          <td>2017</td>
+        </tr>
+        <tr>
+          <td>200m Breaststroke</td>
+          <td><span class="gold-text">Men WR</span></td>
+          <td class="record">2:05.95</td>
+          <td>Zac Stubblety-Cook</td>
+          <td>2021</td>
+        </tr>
+        <tr>
+          <td>200m Breaststroke</td>
+          <td><span class="gold-text">Women WR</span></td>
+          <td class="record">2:18.95</td>
+          <td>Rikke Pedersen</td>
+          <td>2013</td>
+        </tr>
+        <tr>
+          <td>100m Breaststroke</td>
+          <td>Men Olympic Record</td>
+          <td class="record">57.13s</td>
+          <td>Adam Peaty</td>
+          <td>Tokyo 2020</td>
+        </tr>
+        <tr>
+          <td>200m Breaststroke</td>
+          <td>Men Olympic Record</td>
+          <td class="record">2:06.38</td>
+          <td>Anton Chupkov</td>
+          <td>Tokyo 2020</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Master<span>Stroke</span></div>
+  <p>An educational guide to Olympic breaststroke technique · For competitive swimmers and coaches</p>
+  <p style="margin-top:0.5rem">Built with precision · Swim with purpose</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(reveals).indexOf(entry.target) % 4));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
